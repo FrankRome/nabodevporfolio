@@ -1,167 +1,108 @@
-import React from 'react';
-import { ArrowDown, Briefcase, User, Moon, Gamepad2 } from 'lucide-react';
+import React, { useState } from 'react';
+import { motion } from 'motion/react';
+import { ArrowDownRight, MapPin } from 'lucide-react';
+import { PROFILE } from '../data/portfolioData';
+
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export const Hero: React.FC = () => {
-  const scrollTo = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
-
+  const [photoFailed, setPhotoFailed] = useState(false);
   return (
-    <section
-      id="hero"
-      className="relative overflow-hidden pt-10 pb-16 md:pt-16 md:pb-24 px-4 bg-[#09070F] bg-gothic-mesh border-b-2 border-[#2D2342]"
-    >
-      {/* Subtle Somber Ambient Orbs */}
-      <div className="absolute top-10 left-10 w-56 h-56 rounded-full bg-[#4C1D95]/10 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-72 h-72 rounded-full bg-[#881337]/08 blur-3xl pointer-events-none" />
+  <section id="inicio" className="relative overflow-hidden pt-36 pb-20 md:pt-44 md:pb-28">
+    <div className="grid-bg pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_right,black_20%,transparent_70%)]" />
+    <div className="pointer-events-none absolute -top-40 right-[-10%] h-[520px] w-[520px] rounded-full bg-stone/15 blur-[120px]" />
 
-      <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left Column: Developer Information */}
-          <div className="lg:col-span-7 space-y-6 text-center lg:text-left flex flex-col items-center lg:items-start">
-            {/* Top Status Tag */}
-            <div className="inline-flex items-center gap-2.5 bg-[#140F21] text-[#CBD5E1] px-4 py-1.5 border border-[#2D2342] shadow-goth-sm rounded-lg">
-              <Moon className="w-3.5 h-3.5 text-[#A855F7]" />
-              <span className="font-pixel text-[10px] font-semibold tracking-wider uppercase">
-                INDIE GAME DEV · TRANSMISIÓN SOMBRÍA
-              </span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#A855F7] animate-pulse" />
-            </div>
+    <div className="container-x relative grid items-center gap-16 lg:grid-cols-12">
+      <div className="lg:col-span-7">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease }}
+          className="eyebrow mb-8"
+        >
+          {PROFILE.role} · {PROFILE.alias}
+        </motion.div>
 
-            {/* Main Gothic Heading Card */}
-            <div className="relative inline-block w-full sm:w-auto">
-              <div className="somber-card px-6 py-4 sm:px-8 sm:py-6 rounded-2xl relative">
-                <h1 className="font-gothic text-6xl sm:text-7xl md:text-8xl lg:text-9xl leading-none tracking-wider text-[#F1F5F9] goth-title-spectral uppercase">
-                  NABODEV
-                </h1>
-              </div>
-            </div>
+        <motion.h1
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.08, ease }}
+          className="font-display text-5xl font-semibold leading-[1.02] tracking-tight text-white sm:text-6xl lg:text-7xl"
+        >
+          {PROFILE.name}
+          <span className="text-scarlet">.</span>
+          <span className="mt-4 block text-3xl font-medium leading-tight text-stone sm:text-4xl lg:text-[2.75rem]">
+            {PROFILE.headline}
+          </span>
+        </motion.h1>
 
-            {/* Subtitle Badge */}
-            <div className="inline-block bg-[#2E1850] text-[#E2E8F0] px-4 py-2 border border-[#4C1D95] shadow-goth rounded-lg">
-              <span className="font-pixel text-xs sm:text-sm tracking-wider font-bold uppercase">
-                DESARROLLADOR DE VIDEOJUEGOS INDIE
-              </span>
-            </div>
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.2, ease }}
+          className="mt-8 max-w-xl text-lg leading-relaxed text-muted"
+        >
+          {PROFILE.intro}
+        </motion.p>
 
-            {/* Dark Gothic Manifesto Card */}
-            <div className="relative somber-card max-w-xl text-left p-6 sm:p-7 rounded-2xl">
-              <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#2D2342]">
-                <span className="font-pixel text-[10px] text-[#A855F7] tracking-wider uppercase">
-                  FILOSOFÍA DE JUEGO
-                </span>
-                <span className="font-pixel text-[10px] text-gray-400">
-                  EST. NAYARIT, MX
-                </span>
-              </div>
-              <p className="font-cartoon text-xl sm:text-2xl text-[#E2E8F0] font-medium leading-relaxed">
-                “Programador indie que transforma ideas raras en juegos aún más raros con estética gótica y esencia arcade de los 90s.”
-              </p>
-              <div className="mt-4 pt-3 border-t border-[#2D2342] flex flex-wrap gap-2 text-xs font-pixel">
-                <span className="bg-[#181126] text-[#CBD5E1] px-3 py-1 border border-[#2D2342] shadow-goth-sm rounded">🇲🇽 Nayarit, MX</span>
-                <span className="bg-[#181126] text-[#CBD5E1] px-3 py-1 border border-[#2D2342] shadow-goth-sm rounded">🎮 GameMaker & Godot</span>
-                <span className="bg-[#181126] text-[#E11D48] px-3 py-1 border border-[#2D2342] shadow-goth-sm rounded">🎵 Chiptune & OST</span>
-              </div>
-            </div>
-
-            {/* Action CTA Buttons */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
-              <button
-                id="hero-projects-cta"
-                onClick={() => scrollTo('projects')}
-                className="btn-arcade bg-[#4C1D95] hover:bg-[#5B21B6] text-white font-sans uppercase font-bold text-sm sm:text-base px-7 py-3.5 border-2 border-black rounded-xl shadow-nightshade flex items-center gap-2.5 cursor-pointer"
-              >
-                <Briefcase className="w-5 h-5 stroke-[2.2]" />
-                <span>VER MI TRABAJO</span>
-              </button>
-
-              <button
-                id="hero-about-cta"
-                onClick={() => scrollTo('about')}
-                className="btn-arcade bg-[#181226] hover:bg-[#251A3D] text-[#CBD5E1] hover:text-white font-sans uppercase font-bold text-sm sm:text-base px-7 py-3.5 border-2 border-[#382B54] rounded-xl shadow-goth flex items-center gap-2.5 cursor-pointer"
-              >
-                <User className="w-5 h-5 stroke-[2.2]" />
-                <span>SOBRE MÍ</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Right Column: Somber Gothic Display Frame */}
-          <div className="lg:col-span-5 flex justify-center">
-            <div className="relative w-full max-w-sm">
-              {/* Gothic Frame Card */}
-              <div className="somber-card p-4 sm:p-5 rounded-2xl relative">
-                {/* Upper Frame Header */}
-                <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#2D2342]">
-                  <div className="flex items-center gap-2">
-                    <Gamepad2 className="w-4 h-4 text-[#A855F7]" />
-                    <span className="font-pixel text-[10px] text-[#A855F7] tracking-wider uppercase">
-                      CRIPTA DE PERFIL
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-[#9F1239] animate-pulse"></span>
-                    <span className="font-pixel text-[9px] text-gray-400">DEV</span>
-                  </div>
-                </div>
-
-                {/* Profile Photo Display */}
-                <div className="relative border-2 border-black rounded-xl overflow-hidden bg-black aspect-square">
-                  <img
-                    src="https://devuego.lat/fotos/fran-romero-nabodev.jpg"
-                    alt="Fran Romero - Nabodev"
-                    className="w-full h-full object-cover object-center grayscale contrast-125 opacity-90 hover:opacity-100 hover:grayscale-50 transition-all duration-300"
-                    referrerPolicy="no-referrer"
-                  />
-
-                  {/* Subtle Scanlines overlay */}
-                  <div className="absolute inset-0 bg-tv-scanlines pointer-events-none opacity-20"></div>
-
-                  {/* Player 1 Tag */}
-                  <div className="absolute bottom-2 left-2 bg-black/90 text-[#CBD5E1] font-pixel text-[10px] px-2.5 py-1 border border-[#382B54] shadow-goth-sm rounded">
-                    P1: FRAN (NABODEV)
-                  </div>
-                </div>
-
-                {/* Lower Information Bar */}
-                <div className="mt-3 bg-[#181126] p-3 border border-[#2D2342] rounded-xl flex items-center justify-between">
-                  <div>
-                    <span className="font-gothic text-2xl sm:text-3xl text-[#F1F5F9] block tracking-wide leading-none">
-                      FRAN ROMERO
-                    </span>
-                    <span className="font-pixel text-[9px] text-gray-400 block mt-1">
-                      GAME DESIGNER & CODER
-                    </span>
-                  </div>
-
-                  {/* System Status Indicators */}
-                  <div className="flex items-center gap-1.5">
-                    <div className="w-3.5 h-3.5 rounded-full bg-[#5B21B6] border border-black shadow-[0_0_8px_#5B21B6]"></div>
-                    <div className="w-3.5 h-3.5 rounded-full bg-[#9F1239] border border-black shadow-[0_0_8px_#9F1239]"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Scroll Indicator */}
-        <div className="mt-14 text-center flex flex-col items-center justify-center">
-          <button
-            onClick={() => scrollTo('steam-wishlist')}
-            className="group inline-flex flex-col items-center gap-2 text-[#CBD5E1] hover:text-white transition-colors cursor-pointer"
-            id="scroll-to-knock-time"
-          >
-            <span className="font-pixel text-[10px] tracking-wider bg-[#140F21] text-[#CBD5E1] px-4 py-1.5 border border-[#2D2342] shadow-goth-sm group-hover:border-[#5B21B6] transition-colors font-bold uppercase rounded-lg">
-              DESCENDER: KNOCK TIME (GBA) ▼
-            </span>
-            <div className="p-2 bg-[#181226] border border-[#2D2342] shadow-goth-sm rounded-full group-hover:translate-y-1 transition-transform text-[#A855F7]">
-              <ArrowDown className="w-4 h-4 stroke-[2.2]" />
-            </div>
-          </button>
-        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.3, ease }}
+          className="mt-10 flex flex-wrap items-center gap-4"
+        >
+          <a href="#trabajo" className="btn-primary">
+            Ver proyectos <ArrowDownRight size={16} />
+          </a>
+          <a href="#contacto" className="btn-ghost">
+            Hablemos
+          </a>
+        </motion.div>
       </div>
-    </section>
-  );
+
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.9, delay: 0.15, ease }}
+        className="relative mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none"
+      >
+        <div className="absolute -right-3 -bottom-3 h-full w-full rounded-2xl border border-stone/30" />
+        <div className="relative overflow-hidden rounded-2xl border border-navy-line bg-navy-raised">
+          {photoFailed ? (
+            <div className="grid-bg flex aspect-[4/5] w-full items-center justify-center">
+              <span className="font-display text-8xl font-semibold text-stone/60">FR</span>
+            </div>
+          ) : (
+            <img
+              src={PROFILE.photoUrl}
+              alt={`${PROFILE.name}, desarrollador de videojuegos`}
+              referrerPolicy="no-referrer"
+              onError={() => setPhotoFailed(true)}
+              className="aspect-[4/5] w-full object-cover"
+            />
+          )}
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-deep via-navy-deep/70 to-transparent p-6 pt-20">
+            <div className="flex items-center gap-2 font-mono text-xs text-stone-light">
+              <MapPin size={13} className="text-scarlet" />
+              {PROFILE.location}
+            </div>
+            <div className="mt-1 font-display text-lg text-white">Diseño · Código · Música</div>
+          </div>
+        </div>
+        <div className="absolute -top-3 -left-3 h-6 w-6 bg-scarlet" />
+      </motion.div>
+    </div>
+
+    <div className="container-x relative mt-20 md:mt-28">
+      <dl className="grid grid-cols-1 divide-y divide-navy-line border-y border-navy-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        {PROFILE.stats.map((s) => (
+          <div key={s.label} className="flex items-baseline gap-4 px-2 py-6 sm:px-8 first:sm:pl-0">
+            <dt className="font-display text-4xl font-semibold text-white">{s.value}</dt>
+            <dd className="text-sm text-muted">{s.label}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+);
 };
