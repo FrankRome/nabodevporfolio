@@ -1,0 +1,302 @@
+import type { Content } from '../types';
+
+const img = (name: string) => `/images/${name}.webp`;
+
+export const es: Content = {
+  lang: 'es',
+  seo: {
+    title: 'Fran Romero — Desarrollador de videojuegos indie · Nabodev',
+    description:
+      'Portafolio de Fran Romero (Nabodev), desarrollador de videojuegos indie en Nayarit, México. Programación, diseño, pixel art y música para juegos 2D. Knock Time para GBA y proyectos premiados en game jams.',
+    ogDescription: 'Juegos, premios y proceso creativo de un desarrollador indie de videojuegos 2D.',
+    locale: 'es_MX',
+  },
+  ui: {
+    nav: {
+      work: 'Trabajo',
+      about: 'Perfil',
+      awards: 'Reconocimientos',
+      process: 'Proceso',
+      contact: 'Contacto',
+      openMenu: 'Abrir menú',
+      closeMenu: 'Cerrar menú',
+    },
+    hero: {
+      ctaWork: 'Ver proyectos',
+      ctaContact: 'Hablemos',
+      photoAlt: 'Fran Romero, desarrollador de videojuegos',
+      disciplines: 'Diseño · Código · Música',
+    },
+    featured: {
+      badge: 'En desarrollo',
+      eyebrow: 'Proyecto destacado',
+      playDemo: 'Jugar demo',
+      viewItch: 'Ver en itch.io',
+    },
+    work: {
+      eyebrow: 'Trabajo seleccionado',
+      title: 'Juegos que he creado o en los que he colaborado.',
+      description: 'Proyectos cortos y pulidos, hechos con cuidado en el game feel, el arte y el sonido.',
+      catalog: 'Catálogo completo en itch.io',
+      play: 'Jugar',
+      trailer: 'Ver tráiler',
+      openOnItch: 'Abrir {title} en itch.io',
+    },
+    about: {
+      eyebrow: 'Perfil',
+      title: 'Un desarrollador que cubre todo el ciclo del juego.',
+      stack: 'Stack técnico',
+    },
+    awards: {
+      eyebrow: 'Reconocimientos',
+      title: 'Premios y charlas.',
+      description: 'Resultados en game jams y espacios donde he compartido mi proceso con la comunidad.',
+      project: 'Proyecto',
+      kinds: { award: 'Premio', talk: 'Charla' },
+    },
+    journal: {
+      eyebrow: 'Proceso',
+      title: 'Detrás de cámaras.',
+      description: 'Bocetos, jams, eventos y colaboraciones: el recorrido detrás de los juegos.',
+      months: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+    },
+    contact: {
+      eyebrow: 'Contacto',
+      title: '¿Tienes un proyecto en mente',
+      text: 'Abierto a colaboraciones, game jams, música para juegos y nuevas oportunidades. Escríbeme por cualquiera de estos canales.',
+      email: 'Escríbeme',
+      backToTop: 'Volver arriba',
+    },
+    video: { trailer: 'Tráiler', close: 'Cerrar' },
+    screenshotOf: 'Captura de {title}',
+    switchLang: { label: 'Read in English', short: 'EN' },
+  },
+  profile: {
+    name: 'Fran Romero',
+    fullName: 'Francisco Romero Murillo',
+    alias: 'Nabodev',
+    studio: 'Stuck Pixel Studio',
+    role: 'Game Developer',
+    location: 'Nayarit, México',
+    email: 'social.media@stuckpixelstudio.com',
+    photoUrl: img('profile-fran-romero'),
+    headline: 'Diseño, programo y pongo música a videojuegos 2D.',
+    intro:
+      'Desarrollador indie de videojuegos en Nayarit, México. Trabajo de punta a punta: programación, diseño de mecánicas, pixel art y composición musical.',
+    bio: [
+      'Me apasiona programar, diseñar juegos, componer música y dar vida a mundos con pixel art y atmósfera retro.',
+      'He participado en game jams nacionales e internacionales y he compartido mi experiencia en charlas sobre desarrollo indie.',
+    ],
+    facts: [
+      { label: 'Lenguajes', value: 'JavaScript, TypeScript, C#, Python' },
+      { label: 'Motores', value: 'GameMaker Studio 2, Unity, Godot' },
+      { label: 'Música', value: 'Producción y composición para videojuegos' },
+    ],
+    stats: [
+      { value: '2019', label: 'Primera game jam' },
+      { value: '3', label: 'Premios en game jams' },
+      { value: '1', label: 'Charla en conferencia' },
+    ],
+  },
+  featured: {
+    title: 'Knock Time',
+    platform: 'Game Boy Advance',
+    genre: "Beat 'em up",
+    status: 'Demo disponible',
+    description:
+      "Un beat 'em up para Game Boy Advance ambientado en Latinoamérica. Juegas como un boxeador dispuesto a todo para rescatar a su hermano de las manos de la policía corrupta.",
+    imageUrl: img('knock-time-cover'),
+    demoUrl: 'https://www.newgrounds.com/portal/view/1052492',
+    itchUrl: 'https://stuck-pixel-studio.itch.io/knock-time',
+  },
+  projects: [
+    {
+      id: 'loop-cat',
+      title: 'Loop Cat',
+      genre: 'Arcade · Reflejos',
+      role: 'Programación, arte y diseño',
+      description:
+        'Controla a Loop Cat mientras gira alrededor del centro de la mazmorra. Usa tus reflejos para esquivar obstáculos y enemigos en tu camino.',
+      imageUrl: img('loop-cat-cover'),
+      link: 'https://nabo-games.itch.io/loop-cat',
+      trailerUrl: 'https://www.youtube.com/watch?v=LKOyFtPGTYE',
+      tags: ['GameMaker', 'Programación', 'Arte', 'Diseño'],
+    },
+    {
+      id: '999-laugh-souls',
+      title: '999 Laugh Souls',
+      genre: 'Roguelike · Supervivencia',
+      role: 'Programación · Global Game Jam',
+      description:
+        'Roguelike de supervivencia 2D con animaciones absurdas y muchos payasos. Elegido Mejor Juego de la Comunidad en la Global Game Jam 2024.',
+      imageUrl: img('999-laugh-souls-cover'),
+      link: 'https://nabo-games.itch.io/999-souls-laugh',
+      trailerUrl: 'https://www.youtube.com/watch?v=5l_vQzqz5hA',
+      tags: ['GameMaker', 'Programación', 'Game Jam'],
+    },
+    {
+      id: 'ghostle',
+      title: 'Ghostle',
+      genre: 'Puzzle · Exploración',
+      role: 'Arte, sonido y música',
+      description: 'Explora una casa embrujada: usa la linterna para descubrir fantasmas y resolver acertijos.',
+      imageUrl: img('ghostle-cover'),
+      link: 'https://luife.itch.io/ghostle',
+      trailerUrl: 'https://www.youtube.com/watch?v=IrdEZ2C4MSw',
+      tags: ['Arte', 'Sonido', 'Música'],
+    },
+  ],
+  awards: [
+    {
+      id: 'gbajam-2026',
+      title: 'Puesto #10 · GBA Jam 2026',
+      organization: 'GBA Jam',
+      year: '2026',
+      kind: 'award',
+      project: 'Knock Time',
+      description: "Knock Time, nuestro beat 'em up para Game Boy Advance, quedó en el puesto 10 de la GBA Jam 2026.",
+      imageUrl: img('knock-time-gbajam-2026'),
+      imageContain: true,
+    },
+    {
+      id: 'ggj-2024',
+      title: 'Mejor Juego de la Comunidad',
+      organization: 'Global Game Jam · Sede Tepic, Nayarit',
+      year: '2024',
+      kind: 'award',
+      project: '999 Laugh Souls',
+      description:
+        'Nuestro proyecto fue elegido por la comunidad como el mejor juego de la sede Tepic en la Global Game Jam 2024.',
+      imageUrl: img('award-ggj-2024'),
+    },
+    {
+      id: 'chispa-creativa',
+      title: 'Charla «Chispa Creativa»',
+      organization: 'CODEVIN Conference',
+      year: '2024',
+      kind: 'talk',
+      project: 'Loop Cat',
+      description:
+        'Compartí el proceso creativo de Loop Cat: desde la idea inicial hasta las decisiones de diseño y los aspectos emocionales del desarrollo.',
+      imageUrl: img('award-chispa-creativa'),
+    },
+    {
+      id: 'tepic-jam-2019',
+      title: '2.º lugar · Tepic Jam',
+      organization: 'CODEVIN',
+      year: '2019',
+      kind: 'award',
+      project: 'San Battle',
+      description: 'Segundo lugar con una propuesta reconocida por su creatividad, jugabilidad y trabajo en equipo.',
+      imageUrl: img('award-tepic-jam-2019'),
+    },
+  ],
+  journal: [
+    {
+      id: 'stuck-pixel-studio',
+      title: 'Nace Stuck Pixel Studio',
+      date: '2025-10',
+      description: 'Fundamos Stuck Pixel Studio, el estudio detrás de Knock Time.',
+      imageUrl: img('stuck-pixel-studio-logo'),
+    },
+    {
+      id: 'loop-cat-sketch',
+      title: 'Primeros bocetos de Loop Cat',
+      date: '2024-06',
+      description: 'El primer diseño del sprite de Loop Cat.',
+      imageUrl: img('journal-loop-cat-sketch'),
+    },
+    {
+      id: 'talent-land',
+      title: '999 Laugh Souls en Talent Land',
+      date: '2024-04',
+      description:
+        'La comunidad CODEVIN presentó nuestro juego de la Global Game Jam en una charla; los asistentes lo probaron en Android.',
+      imageUrl: img('journal-talent-land'),
+    },
+    {
+      id: 'ggj-2024',
+      title: 'Global Game Jam 2024',
+      date: '2024-01',
+      description: 'La jam donde ganamos Mejor Juego de la Comunidad con 999 Laugh Souls.',
+      imageUrl: img('journal-ggj-2024'),
+    },
+    {
+      id: 'otro-tetris',
+      title: 'Otro Tetris',
+      date: '2023-09',
+      description: 'Un Tetris para PICO-8 que corre en consolas portátiles.',
+      imageUrl: img('journal-otro-tetris'),
+    },
+    {
+      id: 'james-is-bananas',
+      title: 'James is Bananas',
+      date: '2023-01',
+      description: 'Música y efectos de sonido para el juego de mis amigos de Bear Boy Studios.',
+      imageUrl: img('journal-james-is-bananas'),
+    },
+    {
+      id: 'san-battle',
+      title: 'Presentación de San Battle',
+      date: '2019-11',
+      description: 'Mi primera game jam presencial, donde obtuvimos el 2.º lugar.',
+      imageUrl: img('journal-san-battle'),
+    },
+  ],
+  capabilities: [
+    {
+      title: 'Desarrollo de juegos',
+      description: 'GameMaker Studio, Godot y motores personalizados.',
+      tags: ['GameMaker Studio 2', 'Godot', 'Motores propios', 'Física 2D'],
+    },
+    {
+      title: 'Arte y música',
+      description: 'Animación 2D, efectos visuales y composición musical.',
+      tags: ['Pixel art', 'Chiptune', 'SFX', 'Composición OST'],
+    },
+    {
+      title: 'Experiencia de juego',
+      description: 'Diseño de juegos y psicología del jugador.',
+      tags: ['Game feel', 'Diseño de niveles', 'Ritmo arcade', 'UX'],
+    },
+    {
+      title: 'Herramientas y flujo',
+      description: 'Herramientas propias, gestión de recursos y optimización.',
+      tags: ['Git', 'Optimización', 'Tooling', 'Export GBA / Web'],
+    },
+  ],
+  stack: [
+    {
+      label: 'Motores',
+      items: [
+        { name: 'GameMaker Studio 2', level: 'Experto', top: true },
+        { name: 'Godot', level: 'Avanzado' },
+        { name: 'Unity 2D', level: 'Avanzado' },
+        { name: 'PICO-8 / GBA', level: 'Experto', top: true },
+      ],
+    },
+    {
+      label: 'Código',
+      items: [
+        { name: 'TypeScript / JavaScript', level: 'Experto', top: true },
+        { name: 'C# · C++', level: 'Sólido' },
+        { name: 'Python', level: 'Sólido' },
+      ],
+    },
+    {
+      label: 'Arte y audio',
+      items: [
+        { name: 'Pixel art 2D', level: 'Experto', top: true },
+        { name: 'Audio y chiptune', level: 'Experto', top: true },
+      ],
+    },
+  ],
+  socials: [
+    { name: 'itch.io', handle: 'nabo-games', url: 'https://nabo-games.itch.io/' },
+    { name: 'YouTube', handle: '@nabodev', url: 'https://www.youtube.com/@nabodev' },
+    { name: 'LinkedIn', handle: 'Fran Romero', url: 'https://www.linkedin.com/in/fran-rome-016109172/' },
+    { name: 'X', handle: '@nabodrop', url: 'https://x.com/nabodrop' },
+    { name: 'Instagram', handle: '@nabodrop', url: 'https://www.instagram.com/nabodrop/' },
+    { name: 'Google Play', handle: 'Juegos Android', url: 'https://play.google.com/store/apps/dev?id=6277823320637847447' },
+  ],
+};

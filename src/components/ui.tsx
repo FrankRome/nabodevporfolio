@@ -18,19 +18,22 @@ export const Reveal: React.FC<{ children: React.ReactNode; delay?: number; class
 );
 
 export const SectionHeader: React.FC<{
+  id: string;
   index: string;
   eyebrow: string;
   title: string;
   description?: string;
   aside?: React.ReactNode;
-}> = ({ index, eyebrow, title, description, aside }) => (
+}> = ({ id, index, eyebrow, title, description, aside }) => (
   <Reveal className="mb-14 flex flex-col gap-6 md:mb-20 md:flex-row md:items-end md:justify-between">
     <div className="max-w-2xl">
       <div className="mb-5 flex items-center gap-4">
-        <span className="font-mono text-xs text-scarlet">{index}</span>
+        <span className="font-mono text-xs text-scarlet" aria-hidden="true">
+          {index}
+        </span>
         <span className="eyebrow">{eyebrow}</span>
       </div>
-      <h2 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-white md:text-5xl">
+      <h2 id={id} className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-white md:text-5xl">
         {title}
       </h2>
       {description && <p className="mt-5 text-base leading-relaxed text-muted md:text-lg">{description}</p>}

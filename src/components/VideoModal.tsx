@@ -1,13 +1,14 @@
 import React, { useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { X } from 'lucide-react';
+import { useContent } from '../content';
 
 function toEmbed(url: string | null): string | null {
   if (!url) return null;
   try {
     const u = new URL(url);
     const id = u.hostname.includes('youtu.be') ? u.pathname.slice(1) : u.searchParams.get('v');
-    return id ? `https://www.youtube.com/embed/${id}?autoplay=1&rel=0` : null;
+    return id ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0` : null;
   } catch {
     return null;
   }
@@ -18,7 +19,9 @@ export const VideoModal: React.FC<{ url: string | null; title?: string; onClose:
   title,
   onClose,
 }) => {
+  const { ui } = useContent();
   const embed = toEmbed(url);
+  const label = `${ui.video.trailer} · ${title}`;
 
   useEffect(() => {
     if (!embed) return;
@@ -42,7 +45,7 @@ export const VideoModal: React.FC<{ url: string | null; title?: string; onClose:
           onClick={onClose}
           role="dialog"
           aria-modal="true"
-          aria-label={`Tráiler de ${title}`}
+          aria-label={label}
         >
           <motion.div
             className="w-full max-w-4xl"
@@ -52,15 +55,15 @@ export const VideoModal: React.FC<{ url: string | null; title?: string; onClose:
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-3 flex items-center justify-between">
-              <span className="font-mono text-xs uppercase tracking-widest text-stone">Tráiler · {title}</span>
-              <button onClick={onClose} className="text-muted hover:text-white" aria-label="Cerrar">
+              <span className="font-mono text-xs uppercase tracking-widest text-stone">{label}</span>
+              <button onClick={onClose} className="text-muted hover:text-white" aria-label={ui.video.close}>
                 <X size={22} />
               </button>
             </div>
             <div className="aspect-video overflow-hidden rounded-xl border border-navy-line bg-black">
               <iframe
                 src={embed}
-                title={`Tráiler de ${title}`}
+                title={label}
                 className="h-full w-full"
                 allow="autoplay; encrypted-media; picture-in-picture"
                 allowFullScreen
